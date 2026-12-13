@@ -35,7 +35,7 @@ window.addEventListener('wheel', () => {
 </script></body></html>"""
 
 POST = f"""<html><head>
-<meta property="og:description" content='1,234 likes, 56 comments - brand on December 1, 2026: "{CAPTION}".'>
+<meta property="og:description" content='1,234 likes, 56 comments - brand on December 1, 2026: "{CAPTION}". '>
 </head><body><main><article>
 <header><a href="/brand/">brand</a></header>
 <a href="/p/AAA111/"><time datetime="2026-12-01T10:00:00.000Z">Dec 1</time></a>

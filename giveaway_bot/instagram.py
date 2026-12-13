@@ -162,7 +162,7 @@ class InstagramClient:
         owner, caption = None, ""
         og = self.page.locator('meta[property="og:description"]')
         if og.count():
-            m = _OG_DESC.match(og.first.get_attribute("content") or "")
+            m = _OG_DESC.match((og.first.get_attribute("content") or "").strip())
             if m:
                 owner, caption = m.group("owner"), m.group("caption")
 
