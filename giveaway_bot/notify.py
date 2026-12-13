@@ -161,11 +161,13 @@ class Notifier:
         return sent
 
     def alert(self, title: str, body: str) -> None:
-        """A short desktop-only message, e.g. when the login expired."""
-        try:
-            self._desktop(title, body)
-        except Exception as e:
-            log.error("desktop notification failed: %s", e)
+        """A short message on desktop and Telegram, e.g. when the login expired."""
+        for name, fn in (("desktop", lambda: self._desktop(title, body)),
+                         ("telegram", lambda: self._telegram(title, [body]))):
+            try:
+                fn()
+            except Exception as e:
+                log.error("%s alert failed: %s", name, e)
 
     def _append_list_file(self, title: str, blocks: list[str]) -> None:
         path = Path(self.cfg.list_file)

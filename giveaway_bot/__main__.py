@@ -10,6 +10,7 @@ from datetime import datetime
 from .config import load_config
 from .detector import plan_entry
 from .finder import GiveawayFinder
+from .instagram import ActionBlocked
 from .notify import Notifier, describe
 from .state import State
 
@@ -35,10 +36,12 @@ def make_jobs(cfg, state: State, notifier: Notifier, scan_fn):
     def scan_job(max_posts: int, night: bool) -> None:
         try:
             summary = scan_fn(cfg, state, max_posts)
-        except NotLoggedIn as e:
+        except (NotLoggedIn, ActionBlocked) as e:
             log.error("%s", e)
             notifier.alert("Giveaway bot", str(e))
             return
+        if summary.stopped_because and "warning" in summary.stopped_because:
+            notifier.alert("Giveaway bot", summary.stopped_because)
         if night:
             state.pending.extend(summary.found)
             state.save()

@@ -30,6 +30,8 @@ BLOCK_TEXTS = [
     "We restrict certain activity",
     "Versuche es später noch einmal",
     "Réessayez plus tard",
+    "approve the login to continue",  # login checkpoint: approve on your phone
+    "Check your notifications on another device",
 ]
 NOT_FOUND_TEXTS = ["Sorry, this page isn't available", "Diese Seite ist leider nicht verfügbar"]
 

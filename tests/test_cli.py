@@ -50,6 +50,15 @@ def test_logged_out_alerts_instead_of_crashing(tmp_path):
     scan_job(8, False)
     assert notifier.alerts == ["Not logged in"]
 
+    from giveaway_bot.instagram import ActionBlocked
+
+    def checkpoint(c, s, n):
+        raise ActionBlocked("approve the login to continue")
+
+    scan_job, _ = make_jobs(Config(), State(tmp_path / "s.json"), notifier, checkpoint)
+    scan_job(8, False)
+    assert notifier.alerts[-1] == "approve the login to continue"
+
 
 def test_check_command(capsys):
     assert main(["check", "GIVEAWAY! Follow @a, like and tag 2 friends", "--owner", "a"]) == 0

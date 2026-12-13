@@ -128,3 +128,10 @@ def test_telegram_groups_by_category():
     ]
     text = "\n\n".join(grouped_blocks(finds))
     assert text.index("TECH (2)") < text.index("u2") < text.index("u3") < text.index("OTHER (1)") < text.index("u1")
+
+
+def test_alert_goes_to_telegram(tmp_path):
+    requests = []
+    cfg = Notifications(desktop=False, telegram_bot_token="1:a", telegram_chat_id="42", list_file=str(tmp_path / "g.md"))
+    Notifier(cfg, opener=lambda req, timeout: requests.append(req) or FakeResp()).alert("Giveaway bot", "approve the login")
+    assert "approve the login" in urllib.parse.parse_qs(requests[0].data.decode())["text"][0]
