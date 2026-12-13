@@ -14,6 +14,7 @@ max_posts_to_scan: 60     # per manual `scan`; `watch` uses the schedule numbers
 skip_scam_like: true      # leave out posts asking for card details, shipping fees, DMs, crypto...
 skip_ended: true          # leave out giveaways whose end date has passed
 extra_giveaway_keywords: []
+friends_to_tag: []        # your friends, put into the suggested comment
 blocked_accounts: []      # never send giveaways from these accounts
 
 headless: false           # false = you see the browser window while it scans

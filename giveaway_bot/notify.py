@@ -51,6 +51,8 @@ def describe(find: dict) -> str:
         lines.append("  Also asks for: " + ", ".join(s.replace("_", " ") for s in find["also_asks"]))
     if find.get("ends"):
         lines.append("  Ends: " + date.fromisoformat(find["ends"]).strftime("%a %d %b %Y"))
+    if find.get("comment_text"):
+        lines.append("  Comment: " + find["comment_text"])
     return "\n".join(lines)
 
 

@@ -64,6 +64,7 @@ class Config:
     skip_ended: bool = True
     extra_giveaway_keywords: list[str] = field(default_factory=list)
     blocked_accounts: list[str] = field(default_factory=list)
+    friends_to_tag: list[str] = field(default_factory=list)  # used in the suggested comment
     headless: bool = False
     user_data_dir: str = ".browser-profile"
     state_file: str = "state.json"
@@ -87,6 +88,7 @@ class Config:
             if lo < 0 or hi < lo:
                 raise ValueError(f"delays.{name}: need 0 <= min <= max")
         self.blocked_accounts = [b.lstrip("@").lower() for b in self.blocked_accounts]
+        self.friends_to_tag = [f.lstrip("@").strip() for f in self.friends_to_tag]
         sc = self.schedule
         for name in ("night_start", "night_end"):
             setattr(sc, name, "%02d:%02d" % parse_hhmm(getattr(sc, name), f"schedule.{name}"))

@@ -117,3 +117,11 @@ def test_mentions_dedupe_and_ignore_emails():
 def test_extra_keywords():
     assert not is_giveaway("Win big! Follow and like")
     assert is_giveaway("Verlousung! Follow and like", ["verlousung"])
+
+
+def test_suggested_comment():
+    from giveaway_bot.detector import suggested_comment
+    assert suggested_comment("Like and follow", 0, False, ["a"]) == ""
+    assert suggested_comment(EN, 2, True, ["ich.lach.mich.tot"]) == "@ich.lach.mich.tot (+1 more friend)"
+    q = suggested_comment("Giveaway! Welche Farbe gefällt dir am besten? Tag a friend", 1, True, ["x"])
+    assert q == "@x · answer: Welche Farbe gefällt dir am besten?"

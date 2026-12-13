@@ -208,3 +208,20 @@ def plan_entry(
             plan.unsupported.append(label)
 
     return plan
+
+
+_QUESTION = re.compile(r"[^.!?\n]{8,140}\?")
+
+
+def suggested_comment(caption: str, tags: int, comment_required: bool, friends: list[str]) -> str:
+    """A comment to copy: the asked number of friends, plus the caption's question if it has one."""
+    if not (tags or comment_required):
+        return ""
+    want = tags or 1
+    parts = ["@" + f for f in friends[:want]]
+    if want > len(friends):
+        parts.append(f"(+{want - len(friends)} more friend{'s' if want - len(friends) > 1 else ''})")
+    q = _QUESTION.search(caption or "")
+    if q:
+        parts.append("· answer: " + q.group().strip())
+    return " ".join(parts)

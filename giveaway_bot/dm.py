@@ -43,7 +43,8 @@ def dm_line(find: dict) -> str:
     head = f"@{find.get('owner') or '?'} {url}"
     if find.get("ends"):
         head += " (ends " + date.fromisoformat(find["ends"]).strftime("%d %b") + ")"
-    return head + ("\n" + " · ".join(steps) if steps else "")
+    out = head + ("\n" + " · ".join(steps) if steps else "")
+    return out + ("\ncomment: " + find["comment_text"] if find.get("comment_text") else "")
 
 
 def dm_messages(title: str, finds: list[dict], max_messages: int) -> list[str]:

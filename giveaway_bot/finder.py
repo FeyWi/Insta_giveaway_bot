@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 from .config import Config
 from .deadline import caption_deadline
-from .detector import plan_entry
+from .detector import plan_entry, suggested_comment
 from .instagram import ActionBlocked
 from .state import State
 
@@ -103,6 +103,9 @@ class GiveawayFinder:
             "friends_to_tag": plan.friends_to_tag,
             "comment": plan.comment_required,
             "also_asks": plan.unsupported,
+            "comment_text": suggested_comment(
+                post.caption, plan.friends_to_tag, plan.comment_required, cfg.friends_to_tag
+            ),
             "ends": deadline.date().isoformat() if deadline else None,
             "caption": post.caption[:300],
             "found_at": datetime.fromtimestamp(self.state.clock(), timezone.utc).isoformat(),
