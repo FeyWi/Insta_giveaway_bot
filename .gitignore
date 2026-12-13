@@ -1,0 +1,13 @@
+# Personal data: never commit these
+config.yaml
+state.json
+state.tmp
+giveaways.md
+.browser-profile/
+.browser-profile-sender/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
