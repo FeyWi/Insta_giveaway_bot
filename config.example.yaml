@@ -1,0 +1,57 @@
+# Copy this file to config.yaml and edit it. config.yaml is git-ignored.
+#
+# The bot is read-only: it scrolls Instagram, reads captions and sends you the
+# giveaways it finds. It never likes, follows, comments or clicks anything.
+
+# Where to look: "home" (your main feed), "explore" (the Explore / For You
+# grid) or "hashtags" (the hashtags listed below).
+feed: home
+hashtags:
+  - giveaway
+  - gewinnspiel
+max_posts_to_scan: 60     # per manual `scan`; `watch` uses the schedule numbers below
+
+skip_scam_like: true      # leave out posts asking for card details, shipping fees, DMs, crypto...
+skip_ended: true          # leave out giveaways whose end date has passed
+extra_giveaway_keywords: []
+blocked_accounts: []      # never send giveaways from these accounts
+
+headless: false           # false = you see the browser window while it scans
+user_data_dir: .browser-profile
+state_file: state.json
+
+# Where found giveaways go. They are always added to list_file as well.
+notifications:
+  # Instagram DM from a second account to your main account. Log the second
+  # account in once with: python -m giveaway_bot login --sender
+  instagram_dm_to: ""     # your MAIN account's username, e.g. "william"
+  instagram_dm_profile: .browser-profile-sender
+  instagram_dm_max_messages: 6   # giveaways are bundled; more than fits goes to list_file only
+  desktop: true
+  ntfy_topic: ""          # e.g. "giveaways-7f3k2x9q": install the ntfy app and subscribe to the same topic
+  ntfy_server: https://ntfy.sh
+  telegram_bot_token: ""  # from @BotFather
+  telegram_chat_id: ""    # your chat id, see README
+  list_file: giveaways.md
+
+# For `python -m giveaway_bot watch`. Local time of the computer it runs on.
+# Giveaways found at night are sent together in one digest at night_end.
+schedule:
+  night_start: "01:00"
+  night_end: "08:00"
+  night_scan_every_minutes: 30
+  night_posts_per_scan: 25
+  day_scan_every_minutes: 60
+  day_posts_per_scan: 8
+
+# Caps on how many posts are opened, counted across runs (stored in state_file).
+limits:
+  posts_opened_per_hour: 60
+  posts_opened_per_day: 500
+
+# Random waits in seconds, picked between min and max each time.
+delays:
+  between_posts_min: 6
+  between_posts_max: 15
+  scroll_min: 1.5
+  scroll_max: 4
