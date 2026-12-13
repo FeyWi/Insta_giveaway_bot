@@ -125,3 +125,8 @@ def test_suggested_comment():
     assert suggested_comment(EN, 2, True, ["ich.lach.mich.tot"]) == "@ich.lach.mich.tot (+1 more friend)"
     q = suggested_comment("Giveaway! Welche Farbe gefällt dir am besten? Tag a friend", 1, True, ["x"])
     assert q == "@x · answer: Welche Farbe gefällt dir am besten?"
+
+
+def test_suggested_comment_tags_every_friend():
+    from giveaway_bot.detector import suggested_comment
+    assert suggested_comment("Tag a friend", 1, True, ["a", "b"]) == "@a @b"

@@ -218,7 +218,7 @@ def suggested_comment(caption: str, tags: int, comment_required: bool, friends: 
     if not (tags or comment_required):
         return ""
     want = tags or 1
-    parts = ["@" + f for f in friends[:want]]
+    parts = ["@" + f for f in friends]  # everyone, even if fewer are asked for
     if want > len(friends):
         parts.append(f"(+{want - len(friends)} more friend{'s' if want - len(friends) > 1 else ''})")
     q = _QUESTION.search(caption or "")
