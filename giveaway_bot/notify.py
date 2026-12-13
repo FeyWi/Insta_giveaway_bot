@@ -54,6 +54,60 @@ def describe(find: dict) -> str:
     return "\n".join(lines)
 
 
+# Prize category -> caption word starts (EN/DE/FR). First match wins, so the
+# more specific categories come first. Matched at the start of a word.
+CATEGORIES = {
+    "Gaming": ["playstation", "ps5", "xbox", "nintendo", "switch 2", "gaming", "gamer", "steam", "controller", "konsole", "console"],
+    "Tech": ["iphone", "ipad", "macbook", "airpods", "samsung", "galaxy", "laptop", "smartphone", "handy", "tablet",
+             "kopfhörer", "headphone", "earbuds", "speaker", "lautsprecher", "smartwatch", "apple watch", "kamera",
+             "camera", "drone", "tech", "écouteurs", "ordinateur", "téléphone", "tv ", "fernseher", "dyson"],
+    "Beauty": ["beauty", "makeup", "make-up", "skincare", "hautpflege", "kosmetik", "cosmetic", "cosmétique",
+               "parfum", "perfume", "lipstick", "serum", "sérum", "nail", "nagel", "hair", "haar", "cheveux", "soin"],
+    "Fashion": ["fashion", "mode", "sneaker", "schuh", "shoe", "chaussure", "hoodie", "shirt", "jacke", "jacket",
+                "veste", "outfit", "kleid", "dress", "robe", "watch", "uhr", "montre", "schmuck", "jewel", "bijou",
+                "bag", "tasche", "sac "],
+    "Sport": ["sport", "fitness", "gym", "workout", "training", "yoga", "protein", "football", "fußball", "fussball",
+              "foot", "bike", "fahrrad", "vélo", "velo", "running", "laufen", "ski", "trikot", "jersey", "maillot"],
+    "Food & drink": ["food", "snack", "chocolate", "schokolade", "chocolat", "coffee", "kaffee", "café", "wine",
+                     "wein", "vin ", "beer", "bier", "recipe", "rezept", "cuisine", "küche", "kitchen", "essen"],
+    "Travel": ["travel", "trip", "reise", "urlaub", "voyage", "hotel", "flight", "flug", "vol ", "vacation",
+               "vacances", "wochenende", "weekend"],
+    "Home": ["home", "deko", "decor", "déco", "möbel", "furniture", "meuble", "wohnen", "maison", "garden",
+             "garten", "jardin", "candle", "kerze", "bougie"],
+    "Kids & pets": ["kids", "kinder", "baby", "enfant", "toy", "spielzeug", "jouet", "lego", "dog", "hund",
+                    "chien", "cat ", "katze", "chat ", "pet "],
+    "Vouchers & cash": ["gutschein", "voucher", "gift card", "giftcard", "carte cadeau", "bon d'achat", "cash",
+                        "bargeld", "paypal", "€", "$"],
+}
+
+
+def category(find: dict) -> str:
+    """The prize category of a giveaway, guessed from its caption, or "Other"."""
+    text = " " + " ".join((find.get("caption") or "").lower().split()) + " "
+    for name, words in CATEGORIES.items():
+        for w in words:
+            i = text.find(w)
+            # word start: preceded by a non-letter (or the word is a symbol like €)
+            while i != -1:
+                if not text[i - 1].isalpha() or not w[0].isalpha():
+                    return name
+                i = text.find(w, i + 1)
+    return "Other"
+
+
+def grouped_blocks(finds: list[dict]) -> list[str]:
+    """describe() blocks sorted by category, each group's first block headed by its name."""
+    groups: dict[str, list[str]] = {}
+    for f in finds:
+        groups.setdefault(category(f), []).append(describe(f))
+    order = [*CATEGORIES, "Other"]
+    out = []
+    for name in sorted(groups, key=order.index):
+        first, *rest = groups[name]
+        out += [f"🏷 {name.upper()} ({len(groups[name])})\n{first}", *rest]
+    return out
+
+
 def chunks(blocks: list[str], limit: int) -> list[str]:
     """Join blocks with blank lines into messages no longer than ``limit``."""
     out, cur = [], ""
@@ -95,7 +149,7 @@ class Notifier:
             ("instagram_dm", lambda: self._instagram_dm(title, finds)),
             ("desktop", lambda: self._desktop(title, f"{short}. See {self.cfg.list_file}")),
             ("ntfy", lambda: self._ntfy(title, blocks, finds[0]["url"])),
-            ("telegram", lambda: self._telegram(title, blocks)),
+            ("telegram", lambda: self._telegram(title, grouped_blocks(finds))),
         ]
         for name, fn in channels:
             try:

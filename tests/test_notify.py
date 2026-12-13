@@ -66,7 +66,7 @@ def test_send_to_all_channels(tmp_path):
     assert tg.full_url == "https://api.telegram.org/bot123:abc/sendMessage"
     form = urllib.parse.parse_qs(tg.data.decode())
     assert form["chat_id"] == ["42"]
-    assert form["text"][0].startswith("New giveaways (09:00)\n\n@brand")
+    assert form["text"][0].startswith("New giveaways (09:00)\n\n🏷 OTHER (2)\n@brand")
     listing = (tmp_path / "giveaways.md").read_text()
     assert "## New giveaways (09:00)" in listing
     assert "- @brand: https://www.instagram.com/p/A/" in listing
@@ -104,3 +104,27 @@ def test_long_lists_are_split_for_telegram(tmp_path):
     texts = [urllib.parse.parse_qs(r.data.decode())["text"][0] for r in requests]
     assert len(texts) > 1 and all(len(t) <= 4096 for t in texts)
     assert sum(t.count("instagram.com/p/") for t in texts) == 60
+
+
+def test_category_from_caption():
+    from giveaway_bot.notify import category
+
+    assert category({"caption": "GIVEAWAY! Win the new iPhone 17"}) == "Tech"
+    assert category({"caption": "Gewinnspiel: 3x Hautpflege-Sets"}) == "Beauty"
+    assert category({"caption": "Concours: gagne un vélo"}) == "Sport"
+    assert category({"caption": "Win a PS5 and a controller"}) == "Gaming"
+    assert category({"caption": "Win a 50€ voucher"}) == "Vouchers & cash"
+    assert category({"caption": "Win a mystery box"}) == "Other"
+    assert category({}) == "Other"
+
+
+def test_telegram_groups_by_category():
+    from giveaway_bot.notify import grouped_blocks
+
+    finds = [
+        dict(FIND, url="u1", caption="win a mystery box"),
+        dict(FIND, url="u2", caption="win airpods"),
+        dict(FIND, url="u3", caption="win a macbook"),
+    ]
+    text = "\n\n".join(grouped_blocks(finds))
+    assert text.index("TECH (2)") < text.index("u2") < text.index("u3") < text.index("OTHER (1)") < text.index("u1")

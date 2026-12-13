@@ -89,6 +89,7 @@ All options are in `config.example.yaml` with comments. The main ones:
 | `schedule` | Night window, scan intervals, posts per scan. |
 | `limits` | Max posts opened per hour (60) and per day (500). |
 | `delays` | Random waits between posts and scrolls. |
+| (Telegram) | Giveaways are grouped by prize type: Tech, Beauty, Sport, Gaming… (`CATEGORIES` in `notify.py`). |
 | `blocked_accounts` | Never send giveaways from these accounts. |
 | `skip_scam_like`, `skip_ended` | Leave out scam-looking and finished giveaways. |
 
