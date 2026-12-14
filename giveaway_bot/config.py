@@ -65,6 +65,7 @@ class Config:
     extra_giveaway_keywords: list[str] = field(default_factory=list)
     blocked_accounts: list[str] = field(default_factory=list)
     friends_to_tag: list[str] = field(default_factory=list)  # used in the suggested comment
+    skip_categories: list[str] = field(default_factory=list)  # prize categories never sent, e.g. Beauty
     headless: bool = False
     user_data_dir: str = ".browser-profile"
     state_file: str = "state.json"

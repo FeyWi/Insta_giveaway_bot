@@ -12,6 +12,7 @@ from .config import Config
 from .deadline import caption_deadline
 from .detector import plan_entry, suggested_comment
 from .instagram import ActionBlocked
+from .notify import category
 from .state import State
 
 log = logging.getLogger(__name__)
@@ -110,6 +111,10 @@ class GiveawayFinder:
             "caption": post.caption[:300],
             "found_at": datetime.fromtimestamp(self.state.clock(), timezone.utc).isoformat(),
         }
+        if category(find) in cfg.skip_categories:
+            summary.skip("unwanted category")
+            self.state.mark(code, "skipped", reason="unwanted category")
+            return None
         log.info("Giveaway by @%s: %s", post.owner, find["url"])
         self.state.mark(code, "giveaway", **{k: find[k] for k in ("owner", "ends")})
         return find

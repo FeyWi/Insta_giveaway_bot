@@ -59,6 +59,8 @@ def describe(find: dict) -> str:
 # Prize category -> caption word starts (EN/DE/FR). First match wins, so the
 # more specific categories come first. Matched at the start of a word.
 CATEGORIES = {
+    "Sport": ["cycling", "radsport", "rennrad", "fahrrad", "bike", "e-bike", "mtb", "vélo", "velo", "cyclisme",
+              "running", "runner", "laufen", "läufer", "laufschuh", "marathon", "course à pied", "trail", "jogging"],
     "Gaming": ["playstation", "ps5", "xbox", "nintendo", "switch 2", "gaming", "gamer", "steam", "controller", "konsole", "console"],
     "Tech": ["iphone", "ipad", "macbook", "airpods", "samsung", "galaxy", "laptop", "smartphone", "handy", "tablet",
              "kopfhörer", "headphone", "earbuds", "speaker", "lautsprecher", "smartwatch", "apple watch", "kamera",
@@ -68,16 +70,14 @@ CATEGORIES = {
     "Fashion": ["fashion", "mode", "sneaker", "schuh", "shoe", "chaussure", "hoodie", "shirt", "jacke", "jacket",
                 "veste", "outfit", "kleid", "dress", "robe", "watch", "uhr", "montre", "schmuck", "jewel", "bijou",
                 "bag", "tasche", "sac "],
-    "Sport": ["sport", "fitness", "gym", "workout", "training", "yoga", "protein", "football", "fußball", "fussball",
-              "foot", "bike", "fahrrad", "vélo", "velo", "running", "laufen", "ski", "trikot", "jersey", "maillot"],
     "Food & drink": ["food", "snack", "chocolate", "schokolade", "chocolat", "coffee", "kaffee", "café", "wine",
                      "wein", "vin ", "beer", "bier", "recipe", "rezept", "cuisine", "küche", "kitchen", "essen"],
     "Travel": ["travel", "trip", "reise", "urlaub", "voyage", "hotel", "flight", "flug", "vol ", "vacation",
                "vacances", "wochenende", "weekend"],
     "Home": ["home", "deko", "decor", "déco", "möbel", "furniture", "meuble", "wohnen", "maison", "garden",
              "garten", "jardin", "candle", "kerze", "bougie"],
-    "Kids & pets": ["kids", "kinder", "baby", "enfant", "toy", "spielzeug", "jouet", "lego", "dog", "hund",
-                    "chien", "cat ", "katze", "chat ", "pet "],
+    "Kids": ["kids", "kinder", "baby", "enfant", "toy", "spielzeug", "jouet", "lego"],
+    "Pets": ["dog", "hund", "chien", "cat ", "katze", "chat ", "pet "],
     "Vouchers & cash": ["gutschein", "voucher", "gift card", "giftcard", "carte cadeau", "bon d'achat", "cash",
                         "bargeld", "paypal", "€", "$"],
 }

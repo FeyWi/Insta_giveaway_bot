@@ -112,6 +112,8 @@ def test_category_from_caption():
     assert category({"caption": "GIVEAWAY! Win the new iPhone 17"}) == "Tech"
     assert category({"caption": "Gewinnspiel: 3x Hautpflege-Sets"}) == "Beauty"
     assert category({"caption": "Concours: gagne un vélo"}) == "Sport"
+    assert category({"caption": "Win new running shoes"}) == "Sport"
+    assert category({"caption": "Gewinne Futter für deinen Hund"}) == "Pets"
     assert category({"caption": "Win a PS5 and a controller"}) == "Gaming"
     assert category({"caption": "Win a 50€ voucher"}) == "Vouchers & cash"
     assert category({"caption": "Win a mystery box"}) == "Other"

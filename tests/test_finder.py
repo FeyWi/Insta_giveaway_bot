@@ -140,3 +140,11 @@ def test_config_rejects_half_telegram(tmp_path):
     p.write_text("notifications:\n  telegram_bot_token: abc\n")
     with pytest.raises(ValueError, match="telegram"):
         load_config(p)
+
+
+def test_unwanted_category_is_skipped(tmp_path):
+    posts = {"A": ("x", "GIVEAWAY! Win a skincare set. Follow and like"), "B": ("y", GIVEAWAY)}
+    finder, _, _ = make(tmp_path, posts, skip_categories=["Beauty"])
+    s = finder.scan()
+    assert [f["owner"] for f in s.found] == ["y"]
+    assert s.skipped == {"unwanted category": 1}

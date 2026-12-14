@@ -15,6 +15,7 @@ skip_scam_like: true      # leave out posts asking for card details, shipping fe
 skip_ended: true          # leave out giveaways whose end date has passed
 extra_giveaway_keywords: []
 friends_to_tag: []        # your friends, put into the suggested comment
+skip_categories: []       # prize categories never sent, e.g. [Beauty, Travel]
 blocked_accounts: []      # never send giveaways from these accounts
 
 headless: false           # false = you see the browser window while it scans
