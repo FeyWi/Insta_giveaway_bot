@@ -113,7 +113,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "top":
         from .top import recent_finds, top_blocks
 
-        blocks = top_blocks(recent_finds(state.processed, state.clock() - args.hours * 3600))
+        finds = recent_finds(state.processed, state.clock() - args.hours * 3600)
+        urls = {f["url"] for f in finds}
+        # night finds still waiting for the morning digest count too
+        finds += [f for f in state.pending if f["url"] not in urls]
+        blocks = top_blocks(finds)
         print("\n\n".join(blocks) or "No giveaways in those categories.")
         if blocks:
             notifier._append_list_file("Top giveaways", blocks)
