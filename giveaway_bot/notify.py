@@ -60,11 +60,17 @@ def describe(find: dict) -> str:
 # more specific categories come first. Matched at the start of a word.
 CATEGORIES = {
     "Sport": ["cycling", "radsport", "rennrad", "fahrrad", "bike", "e-bike", "mtb", "vélo", "velo", "cyclisme",
-              "running", "runner", "laufen", "läufer", "laufschuh", "marathon", "course à pied", "trail", "jogging"],
+              "running", "runner", "laufen", "läufer", "laufschuh", "marathon", "course à pied", "trail", "jogging", "garmin", "trikot", "jersey", "maillot", "swift", "wahoo", "strava"],
+    "Coffee & kitchen": ["kaffeemaschine", "kaffeevollautomat", "siebträger", "espresso", "coffee machine",
+                         "machine à café", "delonghi", "de'longhi", "jura ", "nespresso", "thermomix", "kitchenaid",
+                         "airfryer", "air fryer", "heißluftfritteuse", "küchenmaschine", "monsieur cuisine", "blender",
+                         "mixer", "toaster", "wasserkocher", "kitchen gadget", "küchengerät"],
     "Gaming": ["playstation", "ps5", "xbox", "nintendo", "switch 2", "gaming", "gamer", "steam", "controller", "konsole", "console"],
     "Tech": ["iphone", "ipad", "macbook", "airpods", "samsung", "galaxy", "laptop", "smartphone", "handy", "tablet",
              "kopfhörer", "headphone", "earbuds", "speaker", "lautsprecher", "smartwatch", "apple watch", "kamera",
              "camera", "drone", "tech", "écouteurs", "ordinateur", "téléphone", "tv ", "fernseher", "dyson"],
+    "Luxury": ["diamond", "diamant", "rolex", "omega ", "cartier", "tag heuer", "tissot", "luxury", "luxus", "gold ",
+               "watch", "uhr", "montre", "schmuck", "jewel", "bijou", "ring "],
     "Beauty": ["beauty", "makeup", "make-up", "skincare", "hautpflege", "kosmetik", "cosmetic", "cosmétique",
                "parfum", "perfume", "lipstick", "serum", "sérum", "nail", "nagel", "hair", "haar", "cheveux", "soin"],
     "Fashion": ["fashion", "mode", "sneaker", "schuh", "shoe", "chaussure", "hoodie", "shirt", "jacke", "jacket",

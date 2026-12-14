@@ -116,5 +116,5 @@ class GiveawayFinder:
             self.state.mark(code, "skipped", reason="unwanted category")
             return None
         log.info("Giveaway by @%s: %s", post.owner, find["url"])
-        self.state.mark(code, "giveaway", **{k: find[k] for k in ("owner", "ends")})
+        self.state.mark(code, "giveaway", **{k: v for k, v in find.items() if k != "shortcode"})  # whole find, so `top` can rank it later
         return find

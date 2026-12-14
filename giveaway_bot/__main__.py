@@ -76,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     scan.add_argument("--no-send", action="store_true", help="only print them, don't notify")
     scan.add_argument("--posts", type=int, default=None, help="how many posts to read (default from config)")
     sub.add_parser("watch", help="keep running: night scans with a morning digest, hourly scans by day")
+    top = sub.add_parser("top", help="send the best giveaways found in the last hours, per category")
+    top.add_argument("--hours", type=float, default=8)
     check = sub.add_parser("check", help="test the caption reader on a text, no browser")
     check.add_argument("caption", help="caption text, or - to read from stdin")
     check.add_argument("--owner", default=None)
@@ -107,6 +109,16 @@ def main(argv: list[str] | None = None) -> int:
 
     state = State(cfg.state_file)
     notifier = Notifier(cfg.notifications, headless=cfg.headless)
+
+    if args.cmd == "top":
+        from .top import recent_finds, top_blocks
+
+        blocks = top_blocks(recent_finds(state.processed, state.clock() - args.hours * 3600))
+        print("\n\n".join(blocks) or "No giveaways in those categories.")
+        if blocks:
+            notifier._append_list_file("Top giveaways", blocks)
+            notifier._telegram(f"Top giveaways of the last {args.hours:g} hours", blocks)
+        return 0
 
     if args.cmd == "scan":
         try:
